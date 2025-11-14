@@ -132,6 +132,16 @@ where
     }
 }
 
+impl<T: Digital, const M: usize, N: BitWidth, C: Domain> std::ops::IndexMut<Signal<Bits<N>, C>>
+    for [T; M]
+where
+    [T; M]: Digital,
+{
+    fn index_mut(&mut self, index: Signal<Bits<N>, C>) -> &mut Self::Output {
+        &mut self[index.val]
+    }
+}
+
 impl<T: Digital, const M: usize, N: BitWidth, C: Domain> std::ops::Index<Bits<N>>
     for Signal<[T; M], C>
 where

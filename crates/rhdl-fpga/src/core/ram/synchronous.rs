@@ -137,7 +137,7 @@ impl<T: Digital, N: BitWidth> SynchronousIO for SyncBRAM<T, N> {
 #[doc(hidden)]
 pub struct S<T: Digital, N: BitWidth> {
     clock: Clock,
-    contents: BTreeMap<Bits<N>, T>,
+    pub contents: BTreeMap<Bits<N>, T>,
     output_current: T,
     output_next: T,
     write_prev: Write<T, N>,

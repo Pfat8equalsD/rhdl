@@ -105,7 +105,7 @@ impl<T: Digital> SynchronousDQ for DFF<T> {
 pub struct S<T: Digital> {
     cr: ClockReset,
     reset: Reset,
-    current: T,
+    pub current: T,
     next: T,
 }
 
